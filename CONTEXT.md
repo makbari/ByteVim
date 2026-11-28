@@ -30,7 +30,7 @@ The language we use when talking about this Neovim configuration. Prefer these t
 
 ## Concerns inside the editor
 
-**Picker** — the fuzzy-finder UI used for files, grep, LSP symbols, etc. The repo currently runs two pickers in parallel: `fzf-lua` (primary) and `telescope.nvim` (used by harpoon's menu, refactoring.nvim's extension, octo.nvim, and the snacks dashboard). There is no single picker seam yet.
+**Picker** — the fuzzy-finder UI used for files, grep, LSP symbols, etc. `fzf-lua` is the only picker; `telescope.nvim` was removed (see `.scratch/architecture-cleanup/issues/05-resolve-picker-fork.md`).
 
 **Format-on-save** — the BufWritePre autocmd in `lua/plugins/formatting.lua` that calls `conform.format()` when the module-local `format_on_save_enabled` flag is true. Toggled via `<leader>ctf`.
 
@@ -67,5 +67,4 @@ The language we use when talking about this Neovim configuration. Prefer these t
 
 ## Open language gaps
 
-- There is no agreed term for "the seam that picks fzf-lua vs telescope". A future ADR may introduce one (proposal: **Picker adapter**).
 - "Keymap registry" is not a real concept here yet — keymaps are scattered across `config/keymaps.lua`, plugin specs (`keys =`), and `utils/lsp_keymaps.lua`. If a single owner ever emerges, it needs a name.
